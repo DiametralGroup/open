@@ -1,4 +1,4 @@
-// Reads policy/<lang>.md: front matter, headings with explicit {#id}, rules "**R12. …**".
+// Reads policy/<lang>.md: front matter and headings with an explicit {#id}.
 import { readFileSync } from "node:fs";
 
 export const LANGS = ["fr", "en"];
@@ -13,8 +13,6 @@ export function readPolicy(lang) {
     meta,
     body,
     sections: [...body.matchAll(/^## (.+?) \{#([a-z-]+)\}$/gm)].map(([, title, id]) => ({ title, id })),
-    rules: [...body.matchAll(/^\*\*(R\d+)\. /gm)].map((m) => m[1]),
     refs: [...body.matchAll(/\]\(#([a-z0-9-]+)\)/g)].map((m) => m[1]),
-    mandatory: body.match(/R3, R11[^.\n]*/)?.[0].match(/R\d+/g) ?? [],
   };
 }

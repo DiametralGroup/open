@@ -15,8 +15,8 @@ const UFFICIO = {
 const root = new URL("..", import.meta.url);
 const at = (p) => new URL(p, root);
 const T = {
-  fr: { path: "/", other: "en", otherLabel: "English", toc: "Sommaire", version: "Version", propose: "Proposer une modification", templates: "Modèles pour votre projet", rule: "Lien vers la règle", foot: "Texte sous licence CC BY 4.0. Marque et polices exclues." },
-  en: { path: "/en/", other: "fr", otherLabel: "Français", toc: "Contents", version: "Version", propose: "Propose a change", templates: "Templates for your project", rule: "Link to rule", foot: "Text under CC BY 4.0. Brand and fonts excluded." },
+  fr: { path: "/", other: "en", otherLabel: "English", toc: "Sommaire", version: "Version", propose: "Proposer une modification", foot: "Texte sous licence CC BY 4.0. Marque et polices exclues." },
+  en: { path: "/en/", other: "fr", otherLabel: "Français", toc: "Contents", version: "Version", propose: "Propose a change", foot: "Text under CC BY 4.0. Brand and fonts excluded." },
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -52,7 +52,6 @@ for (const lang of LANGS) {
   const { meta, body, sections } = readPolicy(lang);
   const t = T[lang];
   let html = marked.parse(body.replace(/^## (.+?) \{#([a-z-]+)\}$/gm, '<h2 id="$2">$1</h2>\n'))
-    .replace(/<p><strong>(R\d+)\. /g, (_, r) => `<p class="rule" id="${r.toLowerCase()}"><a class="num" href="#${r.toLowerCase()}" aria-label="${t.rule} ${r}">${r}</a><strong>`)
     .replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, "</table></div>");
   // Tables become stacked cards on a phone: each cell carries its column name.
   html = html.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
@@ -88,7 +87,7 @@ ${html}
   </main>
 </div>
 <footer>
-  <p><a href="${REPO}/edit/main/policy/${lang}.md">${t.propose}</a> <a href="${REPO}/tree/main/templates">${t.templates}</a></p>
+  <p><a href="${REPO}/edit/main/policy/${lang}.md">${t.propose}</a></p>
   <p>${t.foot}</p>
 </footer>
 </body>
