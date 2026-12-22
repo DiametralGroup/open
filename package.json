@@ -1,0 +1,17 @@
+{
+  "name": "diametral-open",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node site/check.mjs",
+    "build": "node site/check.mjs && node site/build.mjs"
+  },
+  "devDependencies": {
+    "@diametral/design-system": "1.1.0",
+    "@fontsource-variable/geist": "5.3.1",
+    "marked": "18.4.4"
+  }
+}
