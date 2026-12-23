@@ -1,32 +1,28 @@
 # open
 
-La politique innersource du groupe Diametral.
+How the Diametral group does innersource: why, how, and the policy. Published at <https://open.diametral.com>.
 
-*The Diametral group innersource policy. English version: [policy/en.md](policy/en.md).*
-
-> Version 0.2, base de travail en discussion.
-
-| Dossier | Contenu |
+| Folder | What is in it |
 |---|---|
-| [`policy/`](policy/) | Le texte. [`fr.md`](policy/fr.md) fait référence, [`en.md`](policy/en.md) le traduit. |
-| [`site/`](site/) | Le script qui produit la page <https://open.diametral.com>. |
+| [`content/`](content/) | The text, in French, English, Portuguese and Spanish. |
+| [`site/`](site/) | The script that turns it into a page. |
 
-## Proposer une modification
+## Suggest a change
 
-Modifiez les deux langues dans la même pull request.
+To fix a sentence, edit it on GitHub and open a pull request. To see the result first:
 
 ```bash
 npm ci
-npm run build                             # vérifie que fr et en se correspondent, puis écrit dist/
+npm run build                             # checks that the languages match, then writes dist/
 python3 -m http.server -d dist 8080       # http://localhost:8080
 ```
 
-Le détail est dans [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rest.
 
-## Avant de publier quoi que ce soit ici
+## This repository is public
 
-Ce dépôt est fait pour être public : fichiers, historique, tickets et pull requests. N'y mettez ni nom de client, ni adresse interne, ni détail sur nos accès.
+That includes files, history, issues and pull requests. Never write a client name, an internal address or anything about our access here.
 
 ## Licence
 
-Textes sous [CC BY 4.0](LICENSE), scripts du dossier `site/` sous licence MIT. La marque Diametral et la police Ufficio ne sont pas couvertes.
+Text: [CC BY 4.0](LICENSE). Scripts in `site/`: [MIT](site/LICENSE). The Diametral brand and the Ufficio typeface are not covered.

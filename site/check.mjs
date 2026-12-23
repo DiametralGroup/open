@@ -1,26 +1,34 @@
-// The two languages must say the same thing in the same place: same sections, same lists, same links.
-import { existsSync } from "node:fs";
-import { LANGS, readPolicy } from "./policy.mjs";
+// Every language must have the same structure as the reference: a page that says more in one
+// language than in another is a page people stop trusting.
+import { LANGS, REFERENCE, read } from "./content.mjs";
+
+const count = (text, re) => (text.match(re) ?? []).length;
+const shape = ({ meta, parts }) => ({
+  "front matter": Object.keys(meta),
+  version: meta.version,
+  date: meta.date,
+  "empty fields": Object.entries(meta).filter(([, v]) => !v).map(([k]) => k),
+  structure: parts.flatMap((p) => p.sections.map((s) => ({
+    at: `${p.id}/${s.id}`,
+    items: s.items.length,
+    "empty items": s.items.filter((i) => !i.text.trim()).length,
+    bullets: count(s.text, /^- /gm),
+    rows: count(s.text, /^\|/gm),
+    links: count(s.text + s.items.map((i) => i.text).join(""), /\]\(/g),
+  }))),
+});
 
 const errors = [];
-const fail = (m) => errors.push(m);
-const [ref, ...others] = LANGS.map((lang) => ({ lang, ...readPolicy(lang) }));
-
-for (const p of [ref, ...others]) {
-  if (!p.sections.length) fail(`${p.lang}: no section found`);
-  const targets = new Set(p.sections.map((s) => s.id));
-  for (const r of p.refs) targets.has(r) || fail(`${p.lang}: link to unknown anchor #${r}`);
-  for (const [, path] of p.body.matchAll(/DiametralGroup\/open\/(?:blob|tree)\/main\/([^)\s]+)/g))
-    existsSync(new URL(`../${path}`, import.meta.url)) || fail(`${p.lang}: link to missing file ${path}`);
+const ref = shape(read(REFERENCE));
+if (!ref.structure.length) errors.push(`${REFERENCE}: no section found`);
+for (const lang of LANGS.filter((l) => l !== REFERENCE)) {
+  const other = shape(read(lang));
+  for (const k of Object.keys(ref).filter((k) => k !== "structure"))
+    if (JSON.stringify(ref[k]) !== JSON.stringify(other[k])) errors.push(`${lang}: "${k}" differs from ${REFERENCE}`);
+  const n = Math.max(ref.structure.length, other.structure.length);
+  for (let i = 0; i < n; i++)
+    if (JSON.stringify(ref.structure[i]) !== JSON.stringify(other.structure[i]))
+      errors.push(`${lang}: expected ${JSON.stringify(ref.structure[i])}\n    found ${JSON.stringify(other.structure[i])}`);
 }
-const shape = (p) => ({
-  version: p.meta.version, date: p.meta.date, sections: p.sections.map((s) => s.id),
-  refs: p.refs,
-  items: (p.body.match(/^(- |\d+\. |\|)/gm) ?? []).length,
-});
-for (const p of others)
-  for (const [k, v] of Object.entries(shape(ref)))
-    JSON.stringify(v) === JSON.stringify(shape(p)[k]) || fail(`${ref.lang} and ${p.lang} differ on "${k}"`);
-
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log(`policy ${ref.meta.version}: ${ref.sections.length} sections, ${LANGS.join(" + ")} aligned`);
+console.log(`content ${ref.version}: ${ref.structure.length} sections, ${LANGS.join(" ")} aligned`);

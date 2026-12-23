@@ -1,7 +1,8 @@
-# Contribuer
+# Contributing
 
-Tout le monde peut proposer une modification : ouvrez une pull request, ou un ticket pour en discuter d'abord. Les [mainteneurs](MAINTAINERS.md) valident.
+Anyone can suggest a change: open a pull request, or an issue to discuss it first. The [maintainers](MAINTAINERS.md) approve.
 
-Modifiez les deux langues ensemble. Le français fait référence, et `npm run check` refuse une section ou un lien présent dans une seule langue.
-
-Ce dépôt est destiné à être public, voir le [README](README.md).
+- The repository is in English. The page is in the four languages of the group: French, English, Portuguese and Spanish.
+- French is the reference. Change all four files in `content/` together: `npm run check` fails if a section, a list item or a link is missing in one of them.
+- You do not speak all four? Write what you can and say so in the pull request. A maintainer will help with the rest.
+- When the policy itself changes, update `version` and `date` at the top of each file.

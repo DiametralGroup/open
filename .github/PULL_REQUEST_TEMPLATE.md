@@ -1,4 +1,4 @@
-## Ce qui change, et pourquoi
+## What changes, and why
 
-- [ ] Les deux langues sont à jour
-- [ ] Rien de confidentiel : ni client, ni secret, ni adresse interne
+- [ ] The four languages are up to date, or I say which ones need help
+- [ ] Nothing confidential: no client, no secret, no internal address
