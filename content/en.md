@@ -2,7 +2,7 @@
 title: You use it. Improve it.
 name: Innersource at Diametral
 lede: Diametral has adopted an open source approach and culture to work better together on its internal projects and tools. Code is shared, and ideas come from anywhere.
-version: 0.4
+version: 0.5
 date: 2026-12-23
 status: A working draft that evolves with your contributions.
 ---
@@ -61,25 +61,25 @@ world: world
 
 ## How to contribute {#how}
 
-You do not need to know how to code: an idea or a sentence to rewrite is already a contribution. Say so in the project's "Bugs & feature ideas" channel. The core team checks that nobody is already on it, then it is yours.
+You do not need to know how to code: an idea or a sentence to rewrite is already a contribution. Say so in the project's "Bugs & feature ideas" channel, or open a PR straight away. For a big feature, ask the core team first: it will save you work for nothing.
 
 ```diagram
-alt: You spot a bug or an idea. The core team gives the green light at its weekly meeting. You propose a PR. The core team approves it. The whole group benefits. For a bug, it can go faster.
+alt: You spot a bug or an idea, and propose a PR straight away. When in doubt, you first ask the core team at its weekly meeting. The core team approves the PR, or hands it back to be reworked. Once approved, it serves the whole group.
 you: You
 core: Core team
 core_note: sets the direction
 all: Whole group
 spot: Spot it
 spot_note: a bug, an idea
-go: Green light
-go_note: weekly meeting
+ask: In doubt?
+ask_note: ask at the meeting
 propose: Propose
 propose_note: a PR, even a draft
 review: Approval
 review_note: PR review
+rework: to rework
 live: In use
 live_note: for everyone
-fast: a bug? faster
 ```
 
 ## Where to start {#start}
@@ -115,15 +115,23 @@ core_note: restricted access
 
 ### Everyone can contribute
 
-Anyone can contribute to the repo and propose PRs. Anyone is free to draft a new feature or report a bug.
+Anyone can contribute to the repo and propose PRs. Anyone is free to draft a new feature or report a bug. No need to wait for a green light.
+
+### A PR is never lost
+
+If it does not fit, you rework it, or it is turned down. Either way it stays visible: the next person with the same idea will find it, and can back it with a thumbs up.
 
 ### The core team sets the direction
 
-It brings together the people who want to get more involved. It sets the objectives, the targets and the roadmap. It approves PRs or turns them down.
+It sets the objectives, the targets and the roadmap. It approves PRs or turns them down.
+
+### The core team chooses its members
+
+It welcomes committed people who want to spend time on the project, and people appointed by the group.
 
 ### A core team meeting every week
 
-It decides whether to go ahead with a topic, and gives the green light to the person who wants to take it. The aim is to avoid building a feature that already exists or that someone else is building.
+It decides whether to go ahead with a topic, and gives the green light to the person who wants to take it. The aim is to avoid building a feature that already exists or that someone else is building. For a big feature, go through it before you code: a PR the project does not need can be turned down.
 
 ### Faster on bugs
 
