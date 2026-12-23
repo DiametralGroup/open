@@ -1,7 +1,7 @@
 ---
-title: Open source, entre nous.
+title: Vous l'utilisez. Améliorez-le.
 name: L'innersource chez Diametral
-lede: Diametral a adopté une approche et une culture open source pour mieux collaborer sur ses projets et ses outils internes. Le code se partage, les idées viennent de partout, et chacun peut améliorer ce qu'il utilise.
+lede: Diametral a adopté une approche et une culture open source pour mieux collaborer sur ses projets et ses outils internes. Le code se partage et les idées viennent de partout.
 version: 0.3
 date: 2026-12-23
 status: Une base de travail, qui évolue avec vos contributions.

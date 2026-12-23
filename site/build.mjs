@@ -109,7 +109,7 @@ ${go}
     <nav class="langs" aria-label="${t.langs}">${LANGS.map((l) => `<a href="/${l}/" lang="${UI[l].html}" hreflang="${UI[l].html}"${l === lang ? ' aria-current="page"' : ""}><span class="long">${UI[l].label}</span><abbr class="short" title="${UI[l].label}">${l.toUpperCase()}</abbr></a>`).join("")}</nav>
   </header>
   <div class="wrap opening">
-    <h1>${meta.title}</h1>
+    <h1>${meta.title.replace(". ", ".<br>")}</h1>
     <div class="intro">
       <p class="lede">${meta.lede}</p>
       <p class="actions"><a class="go" href="#how">${find("how")}</a><a href="#${policy.id}">${policy.title}</a></p>
