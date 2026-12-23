@@ -14,10 +14,10 @@ const UFFICIO = {
   sha256: "99aaf8cd9be790e5b2ba16e30c67353b5be4e521460ce817f8ac75a801acc5b6",
 };
 const UI = {
-  fr: { html: "fr", locale: "fr-FR", label: "Français", langs: "Langues", skip: "Aller au contenu", edit: "Modifier ce texte", foot: "Texte sous licence CC BY 4.0. Marque et polices exclues." },
-  en: { html: "en", locale: "en-GB", label: "English", langs: "Languages", skip: "Skip to content", edit: "Edit this text", foot: "Text under CC BY 4.0. Brand and fonts excluded." },
-  pt: { html: "pt-BR", locale: "pt-BR", label: "Português", langs: "Idiomas", skip: "Ir para o conteúdo", edit: "Editar este texto", foot: "Texto sob licença CC BY 4.0. Marca e fontes excluídas." },
-  es: { html: "es", locale: "es-ES", label: "Español", langs: "Idiomas", skip: "Ir al contenido", edit: "Editar este texto", foot: "Texto con licencia CC BY 4.0. Marca y tipografías excluidas." },
+  fr: { html: "fr", locale: "fr-FR", label: "Français", langs: "Langues", skip: "Aller au contenu", edit: "Modifier ce texte", foot: "Texte sous licence CC BY 4.0. Marque, photographie et polices exclues." },
+  en: { html: "en", locale: "en-GB", label: "English", langs: "Languages", skip: "Skip to content", edit: "Edit this text", foot: "Text under CC BY 4.0. Brand, photograph and fonts excluded." },
+  pt: { html: "pt-BR", locale: "pt-BR", label: "Português", langs: "Idiomas", skip: "Ir para o conteúdo", edit: "Editar este texto", foot: "Texto sob licença CC BY 4.0. Marca, fotografia e fontes excluídas." },
+  es: { html: "es", locale: "es-ES", label: "Español", langs: "Idiomas", skip: "Ir al contenido", edit: "Editar este texto", foot: "Texto con licencia CC BY 4.0. Marca, fotografía y tipografías excluidas." },
 };
 
 const root = new URL("..", import.meta.url);
@@ -28,23 +28,10 @@ const typo = (lang, html) => html.replace(/(<(?:script|style)[\s\S]*?<\/(?:scrip
   tag ?? (lang === "fr" ? text.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : text)
     .replace(/(\p{L})(?:'|&#39;)(?=\p{L}|\s)/gu, "$1\u2019").replace(/&quot;([^&]+)&quot;/g, "\u201c$1\u201d"));
 
-// One drawing for the whole page: circle = the group, square = the project, line = the contribution.
-const svg = (cls, inner) => `<svg class="${cls}" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true">${inner}</svg>`;
-const CIRCLE = '<circle cx="60" cy="60" r="56"/>';
-const SQUARE = '<rect x="34" y="34" width="52" height="52"/>';
-const FIGURE = svg("figure", `${CIRCLE}${SQUARE}<line class="in" x1="20.4" y1="99.6" x2="86" y2="34"/><line class="faint" x1="99.6" y1="99.6" x2="86" y2="86"/><line class="faint" x1="20.4" y1="20.4" x2="34" y2="34"/><line class="faint" x1="60" y1="4" x2="60" y2="34"/><line class="faint" x1="4" y1="60" x2="34" y2="60"/><line class="faint" x1="116" y1="60" x2="86" y2="60"/><line class="faint" x1="60" y1="116" x2="60" y2="86"/>`);
-const STEPS = [
-  `${CIRCLE}${SQUARE}<circle class="dot" cx="24" cy="96" r="4"/>`,
-  `${CIRCLE}${SQUARE}<line x1="20.4" y1="99.6" x2="34" y2="86"/><circle class="dot" cx="34" cy="86" r="4"/>`,
-  `${CIRCLE}${SQUARE}<line x1="20.4" y1="99.6" x2="86" y2="34"/>`,
-  `<circle class="fill" cx="60" cy="60" r="56"/>${SQUARE}<line x1="20.4" y1="99.6" x2="86" y2="34"/>`,
-].map((s) => svg("glyph", s));
-const KEY = {
-  circle: svg("key", '<circle cx="60" cy="60" r="52"/>'),
-  square: svg("key", '<rect x="14" y="14" width="92" height="92"/>'),
-  line: svg("key", '<line x1="12" y1="108" x2="108" y2="12"/>'),
-};
-const MARK = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="28" cy="28" r="24"/><rect x="12" y="12" width="32" height="32"/><line x1="12" y1="44" x2="44" y2="12"/></svg>';
+// The produced wordmark, as on diametral.com. The package only ships it inside its React component.
+const WORDMARK = readFileSync(new URL("../node_modules/@diametral/design-system/dist/react/components/wordmark.js", import.meta.url), "utf8")
+  .match(/HORIZONTAL_PATH = "([^"]+)"/)[1];
+const LOGO = `<svg viewBox="0 0 2751 519" fill="currentColor" role="img" aria-label="Diametral"><path d="${WORDMARK}"/></svg>`;
 
 const table = (html) => html.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
   // On a phone each row becomes a block: a cell then carries its column name.
@@ -58,7 +45,7 @@ const md = (text) => table(marked.parse(text));
 const section = (s) => `<section class="block" id="${s.id}">
 <h3 class="title">${s.title}</h3>
 <div class="body">${md(s.text)}${s.items.length ? `<div class="items">${s.items.map((it, i) =>
-    `<div class="item">${s.id === "how" ? STEPS[i] : ""}<h4>${it.title}</h4>${md(it.text)}</div>`).join("")}</div>` : ""}</div>
+    `<div class="item">${s.id === "how" ? `<p class="step" aria-hidden="true">${i + 1}</p>` : ""}<h4>${it.title}</h4>${md(it.text)}</div>`).join("")}</div>` : ""}</div>
 </section>`;
 
 rmSync(at("dist"), { recursive: true, force: true });
@@ -67,6 +54,8 @@ const ds = "node_modules/@diametral/design-system";
 for (const f of ["geist-latin-wght-normal.woff2", "geist-latin-ext-wght-normal.woff2"])
   copyFileSync(at(`node_modules/@fontsource-variable/geist/files/${f}`), at(`dist/assets/${f}`));
 copyFileSync(at(`${ds}/assets/logo/favicon.svg`), at("dist/assets/favicon.svg"));
+
+for (const f of ["ice.webp", "ice-small.webp"]) copyFileSync(at(`site/photo/${f}`), at(`dist/assets/${f}`));
 
 let title = "";
 try {
@@ -113,20 +102,17 @@ ${go}
 </head>
 <body>
 <a class="skip" href="#${approach.id}">${t.skip}</a>
-<div class="band hero">
+<div class="hero">
+  <picture><source media="(max-width: 760px)" srcset="/assets/ice-small.webp"><img src="/assets/ice.webp" alt="" fetchpriority="high"></picture>
   <header class="wrap top">
-    <a class="brand" href="/${lang}/">${MARK}<span>Diametral</span></a>
+    <a class="brand" href="/${lang}/">${LOGO}</a>
     <nav class="langs" aria-label="${t.langs}">${LANGS.map((l) => `<a href="/${l}/" lang="${UI[l].html}" hreflang="${UI[l].html}"${l === lang ? ' aria-current="page"' : ""}><span class="long">${UI[l].label}</span><abbr class="short" title="${UI[l].label}">${l.toUpperCase()}</abbr></a>`).join("")}</nav>
   </header>
   <div class="wrap opening">
-    <div>
-      <h1>${meta.title}</h1>
+    <h1>${meta.title}</h1>
+    <div class="intro">
       <p class="lede">${meta.lede}</p>
       <p class="actions"><a class="go" href="#how">${find("how")}</a><a href="#${policy.id}">${policy.title}</a></p>
-    </div>
-    <div class="drawing">
-      ${FIGURE}
-      <ul>${["circle", "square", "line"].map((k) => `<li>${KEY[k]}${meta[k]}</li>`).join("")}</ul>
     </div>
   </div>
 </div>
