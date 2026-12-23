@@ -11,6 +11,8 @@ status: Uma base de trabalho, que evolui com as suas contribuições.
 
 ## Por que fazemos isso {#why}
 
+Em um grupo como o nosso, várias equipes costumam ter a mesma necessidade ao mesmo tempo. Se cada projeto fica fechado, cada uma resolve sozinha. Se ele é aberto, uma única boa ideia serve para todos.
+
 ```diagram
 alt: À esquerda, três equipes fazem cada uma a mesma ferramenta. À direita, elas compartilham uma só.
 alone: Cada um no seu canto
@@ -23,11 +25,24 @@ together_note: Uma boa ideia serve para todos.
 ```
 
 ### Mude o que incomoda
+
+Um cálculo errado, uma tela confusa, uma etapa a mais. Você não precisa mais esperar que alguém cuide disso: pode propor a correção.
+
 ### Parta do que já existe
+
+Antes de escrever uma linha, olhamos o que os colegas já fizeram. Partimos do trabalho deles e devolvemos o nosso.
+
 ### Aprenda com os outros
+
+Ler o código dos outros e ter o seu revisado é uma das melhores formas de aprender. Aqui, fazemos isso com pessoas de outras profissões, outras cidades e outros países.
+
 ### Um projeto sobrevive aos seus autores
 
+As pessoas mudam de missão, de equipe, de país. Quando várias pessoas conhecem um projeto, ele continua sem elas.
+
 ## O innersource, sem rodeios {#what}
+
+São as práticas do open source aplicadas dentro de uma empresa. O código continua sendo do grupo. O que muda é quem pode mexer nele.
 
 ```diagram
 alt: Projeto fechado: uma equipe vê, propõe e aprova. Innersource: todo o grupo vê e propõe, a equipe aprova. Open source: todo mundo vê e propõe, a equipe aprova.
@@ -45,6 +60,8 @@ world: mundo
 [O que é innersource?](https://about.gitlab.com/pt-br/topics/version-control/what-is-innersource/), da GitLab. [InnerSource Commons](https://innersourcecommons.org/), a comunidade.
 
 ## Como contribuir {#how}
+
+Não é preciso saber programar: uma ideia ou uma frase para reescrever já é uma contribuição. Avise no canal "Bugs e ideias de features" do projeto. A core team verifica se ninguém já está cuidando disso, e depois é com você.
 
 ```diagram
 alt: Você identifica um bug ou uma ideia. A core team dá o sinal verde na reunião semanal. Você propõe uma PR. A core team aprova. Todo o grupo aproveita. Para um bug, pode ser mais rápido.
@@ -65,9 +82,19 @@ live_note: para todos
 fast: um bug? mais rápido
 ```
 
+## Por onde começar {#start}
+
+- **Dispatch** e **Passport**, os dois primeiros projetos a se abrir.
+- **[O design system](https://github.com/DiametralGroup/design-system)**, que já é open source. Esta página usa ele.
+- **[Esta página](https://github.com/DiametralGroup/open)**. Alguma frase incomoda? Aí está a sua primeira contribuição.
+
 # A política {#policy}
 
 ## Uma ferramenta para conduzir, uma equipe por projeto {#project}
+
+O Dispatch serve para conduzir da melhor forma todos os assuntos e ações que queremos realizar.
+
+Cada projeto tem sua equipe no Teams, com 5 canais. Dispatch e Passport abrem o caminho. O canal Core team (PO, tech lead, CTO…) tem acesso restrito.
 
 ```diagram
 alt: O Dispatch conduz todos os assuntos. Cada projeto tem uma equipe no Teams e cinco canais: Geral, Devs, CI/CD, Bugs e ideias, e Core team com acesso restrito.
@@ -76,31 +103,13 @@ itself: O próprio Dispatch
 yours: O seu projeto
 channels: Em cada projeto, uma equipe no Teams e 5 canais
 general: Geral
-general_note: anúncios
-devs_note: conversas
-ci_note: builds
+general_note: todos os anúncios
+devs_note: entre desenvolvedores
+ci_note: a do projeto
 bugs: Bugs e ideias
-bugs_note: relatos
+bugs_note: bugs relatados, ideias
 core_note: acesso restrito
 ```
-
-# Ler a política completa {#full}
-
-## Dispatch no centro de tudo {#dispatch}
-
-O Dispatch serve para conduzir da melhor forma todos os assuntos e ações que queremos realizar.
-
-## Uma equipe no Teams por projeto {#teams}
-
-Cada projeto tem sua equipe no Teams, com 5 canais. Dispatch e Passport abrem o caminho.
-
-| Canal | Para quê |
-|---|---|
-| Geral | Todos os anúncios |
-| Devs | As conversas entre desenvolvedores |
-| CI/CD | A CI/CD do projeto |
-| Core team | PO, tech lead, CTO… Acesso restrito |
-| Bugs e ideias de features | Os bugs relatados e as ideias de features |
 
 ## As regras {#rules}
 

@@ -1,5 +1,5 @@
 // Reads content/<lang>.md: front matter, then "# part {#id}" > "## section {#id}" > "### item".
-// A ```diagram block holds the words of a drawing, one "key: text" per line. site/diagrams.mjs draws it.
+// In a section, text above a ```diagram block introduces the drawing. The block holds the words of a drawing, one "key: text" per line. site/diagrams.mjs draws it.
 import { readFileSync } from "node:fs";
 
 export const LANGS = ["fr", "en", "pt", "es"];
@@ -31,6 +31,6 @@ export function read(lang) {
     }
   }
   for (const s of parts.flatMap((p) => p.sections))
-    s.text = s.text.replace(/```diagram\n([\s\S]*?)\n```\n/, (_, words) => { s.diagram = pairs(words); return ""; });
+    s.text = s.text.replace(/^([\s\S]*?)```diagram\n([\s\S]*?)\n```\n/, (_, intro, words) => { s.intro = intro; s.diagram = pairs(words); return ""; });
   return { meta, parts };
 }

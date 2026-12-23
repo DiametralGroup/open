@@ -45,6 +45,7 @@ const table = (html) => html.replace(/<table>[\s\S]*?<\/table>/g, (t) => {
 const md = (text) => table(marked.parse(text));
 const section = (s) => `<section class="block${s.diagram ? " drawn" : ""}" id="${s.id}">
 <h3 class="title">${s.title}</h3>
+${s.diagram ? `<div class="intro-text">${md(s.intro)}</div>` : ""}
 <div class="body">${s.diagram ? DIAGRAMS[s.id](s.diagram) : ""}${md(s.text)}${s.items.length ? `<div class="items">${s.items.map((it) =>
     `<div class="item"><h4>${it.title}</h4>${md(it.text)}</div>`).join("")}</div>` : ""}</div>
 </section>`;
@@ -77,7 +78,7 @@ writeFileSync(at(`dist/assets/${cssName}`), css);
 const page = (lang, { redirect = false } = {}) => {
   const { meta, parts } = read(lang);
   const t = UI[lang];
-  const [approach, policy, full] = parts;
+  const [approach, policy] = parts;
   const find = (id) => parts.flatMap((p) => p.sections).find((s) => s.id === id).title;
   const date = new Date(meta.date).toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const go = redirect ? `<script>
@@ -125,15 +126,11 @@ ${go}
   <div class="band dark" id="${policy.id}">
     <div class="wrap">
       <h2>${policy.title}</h2>
+      <p>${meta.status} Version ${meta.version}, <time datetime="${meta.date}">${date}</time>.</p>
     </div>
   </div>
   <div class="wrap">
     ${policy.sections.map(section).join("\n")}
-    <details id="${full.id}">
-      <summary>${full.title}</summary>
-      <p>${meta.status} Version ${meta.version}, <time datetime="${meta.date}">${date}</time>.</p>
-      ${full.sections.map(section).join("\n")}
-    </details>
   </div>
 </main>
 <footer class="wrap"><div>

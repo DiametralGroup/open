@@ -44,9 +44,12 @@ h4 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
 .item p { max-width: 32em; }
 
 
-.drawn { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.drawn { row-gap: clamp(36px, 4vw, 56px); }
+.drawn .body { grid-column: 1 / -1; }
+.intro-text p { font-size: 18px; max-width: 38em; }
+.intro-text p + p { margin-top: 12px; }
 .drawn .items { grid-template-columns: repeat(4, 1fr); gap: 32px; }
-.drawn h4 { border-top: 1px solid var(--ds-orange); padding-top: 16px; margin: 0; font-size: 22px; }
+.drawn h4 { border-top: 1px solid var(--ds-orange); padding-top: 16px; font-size: 22px; }
 .dia { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--ds-font-body, "Geist Variable", sans-serif); fill: none; stroke: none; }
 .dia.tall { display: none; }
 .drawn .body > .dia ~ :not(.dia) { margin-top: 40px; }
@@ -68,17 +71,6 @@ h4 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
 .dia .link.hot { stroke: var(--ds-orange); }
 .dia .dashed { stroke-dasharray: 5 5; }
 .dia .grid { stroke: #c9c9cd; stroke-dasharray: 2 4; }
-
-details { border-block: 1px solid var(--ds-ink); margin-bottom: clamp(56px, 8vw, 104px); }
-summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding-block: 22px; font-size: 18px; }
-summary::-webkit-details-marker { display: none; }
-summary::before { content: "+"; font: 300 28px/1 var(--ds-font-title); width: 20px; }
-[open] > summary::before { content: "\2212"; }
-summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-summary:focus-visible { outline: 2px solid; outline-offset: 4px; }
-details > p { color: var(--ds-ink-soft); }
-details .block { padding-block: clamp(32px, 4vw, 56px); }
-details .block + .block { border-top: 1px solid var(--ds-rule); }
 
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; padding: 0 20px 12px 0; border-bottom: 1px solid var(--ds-ink); }
