@@ -2,7 +2,7 @@
 title: Lo usas. Mejóralo.
 name: El innersource en Diametral
 lede: Diametral ha adoptado un enfoque y una cultura open source para colaborar mejor en sus proyectos y herramientas internas. El código se comparte y las ideas llegan de todas partes.
-version: 0.4
+version: 0.5
 date: 2026-12-23
 status: Una base de trabajo que evoluciona con tus contribuciones.
 ---
@@ -61,25 +61,25 @@ world: mundo
 
 ## Cómo contribuir {#how}
 
-No hace falta saber programar: una idea o una frase que reescribir ya es una contribución. Dilo en el canal «Bugs e ideas de features» del proyecto. La core team comprueba que nadie esté ya con ello, y después es cosa tuya.
+No hace falta saber programar: una idea o una frase que reescribir ya es una contribución. Dilo en el canal «Bugs e ideas de features» del proyecto, o abre directamente una PR. Si es una feature grande, pide antes la opinión de la core team: evitarás trabajar para nada.
 
 ```diagram
-alt: Detectas un bug o una idea. La core team da luz verde en su reunión semanal. Propones una PR. La core team la aprueba. Todo el grupo se beneficia. Si es un bug, puede ir más rápido.
+alt: Detectas un bug o una idea y propones directamente una PR. Si tienes dudas, pides antes la opinión de la core team en su reunión semanal. La core team aprueba la PR o te la devuelve para retocarla. Una vez aprobada, sirve a todo el grupo.
 you: Tú
 core: Core team
 core_note: marca el rumbo
 all: Todo el grupo
 spot: Detecta
 spot_note: un bug, una idea
-go: Luz verde
-go_note: reunión semanal
+ask: ¿Dudas?
+ask_note: opinión en la reunión
 propose: Propón
 propose_note: una PR, aun en borrador
 review: Aprobación
 review_note: revisión de la PR
+rework: para retocar
 live: En uso
 live_note: para todos
-fast: ¿un bug? más rápido
 ```
 
 ## Por dónde empezar {#start}
@@ -115,15 +115,23 @@ core_note: acceso restringido
 
 ### Todos pueden contribuir
 
-Cualquiera puede contribuir al repo y proponer PR. Cualquiera puede esbozar una nueva feature o informar de un bug.
+Cualquiera puede contribuir al repo y proponer PR. Cualquiera puede esbozar una nueva feature o informar de un bug. No hace falta esperar luz verde.
+
+### Una PR nunca se pierde
+
+Si no encaja, la retocas o se rechaza. En ambos casos sigue visible: quien tenga la misma idea la encontrará y podrá apoyarla con un pulgar arriba.
 
 ### La core team marca el rumbo
 
-Reúne a las personas que quieren implicarse más. Define los objetivos, los targets y la roadmap. Es quien aprueba o no las PR.
+Define los objetivos, los targets y la roadmap. Es quien aprueba o no las PR.
+
+### La core team elige a sus miembros
+
+Acoge a las personas implicadas, que quieren dedicar tiempo al proyecto, y a las que designa el grupo.
 
 ### Una reunión de la core team cada semana
 
-Decide si se avanza o no en un tema y da luz verde a quien quiere encargarse. El objetivo es evitar desarrollar una feature que ya existe o que otra persona está haciendo.
+Decide si se avanza o no en un tema y da luz verde a quien quiere encargarse. El objetivo es evitar desarrollar una feature que ya existe o que otra persona está haciendo. Si es una feature grande, pasa por ella antes de programar: una PR que el proyecto no necesita puede rechazarse.
 
 ### Más rápido con los bugs
 

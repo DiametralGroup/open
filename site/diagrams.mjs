@@ -82,21 +82,23 @@ function what(w) {
 // The path of a contribution, between you, the core team and the group.
 function how(w) {
   const LANES = [w.you, w.core, w.all];
-  const STEPS = [["spot", 0], ["go", 1], ["propose", 0], ["review", 1], ["live", 2]];
-  const step = (p, [key], i, x, y, bw, bh, o) => p.box(x, y, bw, bh, `${i + 1}. ${w[key]}`, { note: w[`${key}_note`], cls: key === "live" ? "pale edge" : "box", strong: true, ...o });
+  const STEPS = [["spot", 0, "1. "], ["ask", 1, ""], ["propose", 0, "2. "], ["review", 1, "3. "], ["live", 2, "4. "]];
+  // Asking first is optional: a dashed box, outside the numbering.
+  const step = (p, [key, , number], x, y, bw, bh, o) => p.box(x, y, bw, bh, `${number}${w[key]}`, { note: w[`${key}_note`], cls: key === "live" ? "pale edge" : key === "ask" ? "box ghost" : "box", strong: true, ...o });
   const wide = (p) => {
     const H = 124, W = 184, B = 68, X = (i) => 164 + i * 199, Y = (r) => r * H + (H - B) / 2, mid = (r) => Y(r) + B / 2;
     p.rect(0, H, 1144, H, "lane");
     p.path(`M0 .5H1144M0 ${3 * H - 0.5}H1144`, "link");
     LANES.forEach((l, r) => p.text(16, mid(r) + (r === 1 ? 0 : 7), l, { size: 20, cls: "head" }));
     p.text(16, mid(1) + 21, w.core_note, { size: 14, cls: "soft" });
-    STEPS.forEach((s, i) => step(p, s, i, X(i), Y(s[1]), W, B));
-    p.link(`M${X(0) + 60} ${Y(0) + B}V${mid(1)}H${X(1) - 3}`);
-    p.link(`M${X(1) + W} ${mid(1)}H${X(2) + 60}V${Y(0) + B + 3}`);
+    STEPS.forEach((s, i) => step(p, s, X(i), Y(s[1]), W, B));
+    p.link(`M${X(0) + W} ${mid(0)}H${X(2) - 3}`);
+    p.link(`M${X(0) + 60} ${Y(0) + B}V${mid(1)}H${X(1) - 3}`, "dashed");
+    p.link(`M${X(1) + W} ${mid(1)}H${X(2) + 60}V${Y(0) + B + 3}`, "dashed");
     p.link(`M${X(2) + 124} ${Y(0) + B}V${mid(1)}H${X(3) - 3}`);
     p.link(`M${X(3) + W / 2} ${Y(1) + B}V${mid(2)}H${X(4) - 3}`);
-    p.link(`M${X(0) + W} ${mid(0)}H${X(2) - 3}`, "hot dashed");
-    p.text((X(0) + W + X(2)) / 2, mid(0) - 12, w.fast, { size: 15, at: "middle", cls: "fast" });
+    p.link(`M${X(3) + W / 2} ${Y(1)}V${mid(0)}H${X(2) + W + 3}`, "hot");
+    p.text(X(3) + W / 2 + 12, mid(0) + 5, w.rework, { size: 15, cls: "fast" });
   };
   const tall = (p) => {
     const C = 114, W = 106, B = 84, G = 116, X = (c) => c * C + (C - W) / 2, Y = (i) => 56 + i * G, bottom = Y(4) + B + 16;
@@ -104,13 +106,14 @@ function how(w) {
     p.path(`M0 .5H342M0 ${bottom - 0.5}H342`, "link");
     LANES.forEach((l, c) => p.text(c * C + C / 2, c === 1 ? 22 : 28, l, { size: 16.5, at: "middle", cls: "head" }));
     p.text(C * 1.5, 40, w.core_note, { size: 12, at: "middle", cls: "soft" });
-    STEPS.forEach((s, i) => step(p, s, i, X(s[1]), Y(i), W, B, { size: 14, small: 12.5 }));
-    p.link(`M${X(0) + W} ${Y(0) + B / 2}H${X(1) + W / 2}V${Y(1) - 3}`);
-    p.link(`M${X(1) + 34} ${Y(1) + B}V${Y(2) + B / 2}H${X(0) + W + 3}`);
+    STEPS.forEach((s, i) => step(p, s, X(s[1]), Y(i), W, B, { size: 14, small: 12.5 }));
+    p.link(`M${X(0) + W / 2} ${Y(0) + B}V${Y(2) - 3}`);
+    p.link(`M${X(0) + W} ${Y(0) + B / 2}H${X(1) + W / 2}V${Y(1) - 3}`, "dashed");
+    p.link(`M${X(1) + 34} ${Y(1) + B}V${Y(2) + 24}H${X(0) + W + 3}`, "dashed");
     p.link(`M${X(0) + W / 2} ${Y(2) + B}V${Y(3) + B / 2}H${X(1) - 3}`);
     p.link(`M${X(1) + W / 2} ${Y(3) + B}V${Y(4) + B / 2}H${X(2) - 3}`);
-    p.link(`M${X(0) + 14} ${Y(0) + B}V${Y(2) - 3}`, "hot dashed");
-    p.text(X(0) + 24, Y(1) + B / 2 + 4, w.fast, { size: 13, cls: "fast", max: 74 });
+    p.link(`M${X(1) + 60} ${Y(3)}V${Y(2) + 60}H${X(0) + W + 3}`, "hot");
+    p.text(X(1) + 68, Y(2) + 64, w.rework, { size: 13, cls: "fast" });
   };
   return both("how", w.alt, { size: [1144, 372], draw: wide }, { size: [342, 56 + 4 * 116 + 84 + 16], draw: tall });
 }
