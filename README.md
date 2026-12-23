@@ -25,4 +25,4 @@ That includes files, history, issues and pull requests. Never write a client nam
 
 ## Licence
 
-Text: [CC BY 4.0](LICENSE). Scripts in `site/`: [MIT](site/LICENSE). The Diametral brand and the Ufficio typeface are not covered.
+Text: [CC BY 4.0](LICENSE). Scripts in `site/`: [MIT](site/LICENSE). The Diametral brand, the photograph in `site/photo/` and the Ufficio typeface are not covered.
