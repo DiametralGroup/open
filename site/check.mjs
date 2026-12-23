@@ -10,6 +10,7 @@ const shape = ({ meta, parts }) => ({
   "empty fields": Object.entries(meta).filter(([, v]) => !v).map(([k]) => k),
   structure: parts.flatMap((p) => p.sections.map((s) => ({
     at: `${p.id}/${s.id}`,
+    diagram: Object.entries(s.diagram ?? {}).map(([k, v]) => (v ? k : `${k} (empty)`)),
     items: s.items.length,
     "empty items": s.items.filter((i) => !i.text.trim()).length,
     bullets: count(s.text, /^- /gm),

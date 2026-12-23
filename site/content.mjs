@@ -1,4 +1,5 @@
 // Reads content/<lang>.md: front matter, then "# part {#id}" > "## section {#id}" > "### item".
+// A ```diagram block holds the words of a drawing, one "key: text" per line. site/diagrams.mjs draws it.
 import { readFileSync } from "node:fs";
 
 export const LANGS = ["fr", "en", "pt", "es"];
@@ -6,12 +7,14 @@ export const REFERENCE = "fr";
 
 const HEADING = /^(#{1,2}) (.+?) \{#([a-z-]+)\}$/;
 
+const pairs = (text) => Object.fromEntries(
+  text.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]),
+);
+
 export function read(lang) {
   const raw = readFileSync(new URL(`../content/${lang}.md`, import.meta.url), "utf8");
   const [, head, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  const meta = Object.fromEntries(
-    head.split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]),
-  );
+  const meta = pairs(head);
   const parts = [];
   let target;
   for (const line of body.split("\n")) {
@@ -27,5 +30,7 @@ export function read(lang) {
       into.text += `${line}\n`;
     }
   }
-  return { meta, body, parts };
+  for (const s of parts.flatMap((p) => p.sections))
+    s.text = s.text.replace(/```diagram\n([\s\S]*?)\n```\n/, (_, words) => { s.diagram = pairs(words); return ""; });
+  return { meta, parts };
 }
