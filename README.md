@@ -4,8 +4,8 @@ How the Diametral group does innersource: why, how, and the policy. Published at
 
 | Folder | What is in it |
 |---|---|
-| [`content/`](content/) | The text, in French, English, Portuguese and Spanish. |
-| [`site/`](site/) | The script that turns it into a page. |
+| [`content/`](content/) | The text and the words of the drawings, in French, English, Portuguese and Spanish. |
+| [`site/`](site/) | The scripts that draw the diagrams and build the page. |
 
 ## Suggest a change
 
