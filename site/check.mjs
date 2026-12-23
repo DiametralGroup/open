@@ -11,6 +11,7 @@ const shape = ({ meta, parts }) => ({
   structure: parts.flatMap((p) => p.sections.map((s) => ({
     at: `${p.id}/${s.id}`,
     diagram: Object.entries(s.diagram ?? {}).map(([k, v]) => (v ? k : `${k} (empty)`)),
+    paragraphs: count(s.intro ?? "", /^\S/gm),
     items: s.items.length,
     "empty items": s.items.filter((i) => !i.text.trim()).length,
     bullets: count(s.text, /^- /gm),

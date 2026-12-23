@@ -11,6 +11,8 @@ status: A working draft that evolves with your contributions.
 
 ## Why we do it {#why}
 
+In a group like ours, several teams often have the same need at the same time. If every project stays closed, each team solves it alone. If it is open, one good idea serves everyone.
+
 ```diagram
 alt: On the left, three teams each build the same tool. On the right, they share a single one.
 alone: Each in its own corner
@@ -23,11 +25,24 @@ together_note: One good idea serves everyone.
 ```
 
 ### Change what bothers you
+
+A wrong calculation, a confusing screen, one step too many. You no longer have to wait for someone to get to it: you can propose the fix.
+
 ### Start from what exists
+
+Before writing a line, we look at what colleagues have already done. We start from their work, and give ours back.
+
 ### Get better together
+
+Reading other people's code and having yours reviewed is one of the best ways to learn. Here, you do it with people from other jobs, other cities and other countries.
+
 ### A project outlives its authors
 
+People change assignment, team, country. When several people know a project, it carries on without them.
+
 ## Innersource in plain words {#what}
+
+It is open source practice, applied inside a company. The code stays with the group. What changes is who can work on it.
 
 ```diagram
 alt: Closed project: one team sees, proposes and approves. Innersource: the whole group sees and proposes, the team approves. Open source: everyone sees and proposes, the team approves.
@@ -45,6 +60,8 @@ world: world
 [What is innersource?](https://about.gitlab.com/topics/version-control/what-is-innersource/), by GitLab. [InnerSource Commons](https://innersourcecommons.org/), the community.
 
 ## How to contribute {#how}
+
+You do not need to know how to code: an idea or a sentence to rewrite is already a contribution. Say so in the project's "Bugs & feature ideas" channel. The core team checks that nobody is already on it, then it is yours.
 
 ```diagram
 alt: You spot a bug or an idea. The core team gives the green light at its weekly meeting. You propose a PR. The core team approves it. The whole group benefits. For a bug, it can go faster.
@@ -65,9 +82,19 @@ live_note: for everyone
 fast: a bug? faster
 ```
 
+## Where to start {#start}
+
+- **Dispatch** and **Passport**, the first two projects to open up.
+- **[The design system](https://github.com/DiametralGroup/design-system)**, already open source. This page uses it.
+- **[This page](https://github.com/DiametralGroup/open)**. Does a sentence bother you? There is your first contribution.
+
 # The policy {#policy}
 
 ## One tool to steer, one team per project {#project}
+
+We use Dispatch to steer all the topics and actions we want to carry out.
+
+Each project has its own Teams team, with 5 channels. Dispatch and Passport lead the way. The Core team channel (PO, tech lead, CTO…) has restricted access.
 
 ```diagram
 alt: Dispatch steers all topics. Each project has a Teams team and five channels: General, Devs, CI/CD, Bugs and ideas, and Core team with restricted access.
@@ -76,31 +103,13 @@ itself: Dispatch itself
 yours: Your project
 channels: In each project, one Teams team and 5 channels
 general: General
-general_note: announcements
-devs_note: discussions
-ci_note: builds
+general_note: all announcements
+devs_note: between developers
+ci_note: the project's own
 bugs: Bugs & ideas
-bugs_note: reports
+bugs_note: reported bugs, ideas
 core_note: restricted access
 ```
-
-# Read the full policy {#full}
-
-## Dispatch at the centre {#dispatch}
-
-We use Dispatch to steer all the topics and actions we want to carry out.
-
-## One Teams team per project {#teams}
-
-Each project has its own Teams team, with 5 channels. Dispatch and Passport lead the way.
-
-| Channel | What for |
-|---|---|
-| General | All announcements |
-| Devs | Discussions between developers |
-| CI/CD | The project's CI/CD |
-| Core team | PO, tech lead, CTO… Restricted access |
-| Bugs & feature ideas | Reported bugs and feature ideas |
 
 ## The rules {#rules}
 

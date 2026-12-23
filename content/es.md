@@ -11,6 +11,8 @@ status: Una base de trabajo que evoluciona con tus contribuciones.
 
 ## Por qué lo hacemos {#why}
 
+En un grupo como el nuestro, varios equipos suelen tener la misma necesidad al mismo tiempo. Si cada proyecto está cerrado, cada uno la resuelve por su cuenta. Si está abierto, una sola buena idea sirve a todos.
+
 ```diagram
 alt: A la izquierda, tres equipos hacen cada uno la misma herramienta. A la derecha, comparten una sola.
 alone: Cada uno por su lado
@@ -23,11 +25,24 @@ together_note: Una buena idea sirve a todos.
 ```
 
 ### Cambia lo que te molesta
+
+Un cálculo erróneo, una pantalla confusa, un paso de más. Ya no tienes que esperar a que alguien se ocupe: puedes proponer la corrección.
+
 ### Parte de lo que existe
+
+Antes de escribir una línea, miramos lo que ya han hecho los compañeros. Partimos de su trabajo y les devolvemos el nuestro.
+
 ### Aprende con los demás
+
+Leer el código de otros y que revisen el tuyo es una de las mejores formas de aprender. Aquí lo hacemos con personas de otras profesiones, otras ciudades y otros países.
+
 ### Un proyecto sobrevive a sus autores
 
+La gente cambia de misión, de equipo, de país. Cuando varias personas conocen un proyecto, sigue adelante sin ellas.
+
 ## El innersource, en claro {#what}
+
+Son las prácticas del open source aplicadas dentro de una empresa. El código sigue siendo del grupo. Lo que cambia es quién puede tocarlo.
 
 ```diagram
 alt: Proyecto cerrado: un equipo ve, propone y aprueba. Innersource: todo el grupo ve y propone, el equipo aprueba. Open source: todo el mundo ve y propone, el equipo aprueba.
@@ -45,6 +60,8 @@ world: mundo
 [¿Qué es el innersource?](https://about.gitlab.com/es/topics/version-control/what-is-innersource/), de GitLab. [InnerSource Commons](https://innersourcecommons.org/), la comunidad.
 
 ## Cómo contribuir {#how}
+
+No hace falta saber programar: una idea o una frase que reescribir ya es una contribución. Dilo en el canal «Bugs e ideas de features» del proyecto. La core team comprueba que nadie esté ya con ello, y después es cosa tuya.
 
 ```diagram
 alt: Detectas un bug o una idea. La core team da luz verde en su reunión semanal. Propones una PR. La core team la aprueba. Todo el grupo se beneficia. Si es un bug, puede ir más rápido.
@@ -65,9 +82,19 @@ live_note: para todos
 fast: ¿un bug? más rápido
 ```
 
+## Por dónde empezar {#start}
+
+- **Dispatch** y **Passport**, los dos primeros proyectos en abrirse.
+- **[El design system](https://github.com/DiametralGroup/design-system)**, que ya es open source. Esta página lo usa.
+- **[Esta página](https://github.com/DiametralGroup/open)**. ¿Te molesta una frase? Ahí tienes tu primera contribución.
+
 # La política {#policy}
 
 ## Una herramienta para dirigir, un equipo por proyecto {#project}
+
+Dispatch sirve para dirigir lo mejor posible todos los temas y acciones que queremos llevar a cabo.
+
+Cada proyecto tiene su equipo de Teams, con 5 canales. Dispatch y Passport abren el camino. El canal Core team (PO, tech lead, CTO…) tiene acceso restringido.
 
 ```diagram
 alt: Dispatch dirige todos los temas. Cada proyecto tiene un equipo de Teams y cinco canales: General, Devs, CI/CD, Bugs e ideas, y Core team con acceso restringido.
@@ -76,31 +103,13 @@ itself: El propio Dispatch
 yours: Tu proyecto
 channels: En cada proyecto, un equipo de Teams y 5 canales
 general: General
-general_note: anuncios
-devs_note: conversaciones
-ci_note: builds
+general_note: todos los anuncios
+devs_note: entre desarrolladores
+ci_note: la del proyecto
 bugs: Bugs e ideas
-bugs_note: avisos
+bugs_note: bugs avisados, ideas
 core_note: acceso restringido
 ```
-
-# Leer la política completa {#full}
-
-## Dispatch en el centro {#dispatch}
-
-Dispatch sirve para dirigir lo mejor posible todos los temas y acciones que queremos llevar a cabo.
-
-## Un equipo de Teams por proyecto {#teams}
-
-Cada proyecto tiene su equipo de Teams, con 5 canales. Dispatch y Passport abren el camino.
-
-| Canal | Para qué |
-|---|---|
-| General | Todos los anuncios |
-| Devs | Las conversaciones entre desarrolladores |
-| CI/CD | La CI/CD del proyecto |
-| Core team | PO, tech lead, CTO… Acceso restringido |
-| Bugs e ideas de features | Los bugs detectados y las ideas de features |
 
 ## Las reglas {#rules}
 
